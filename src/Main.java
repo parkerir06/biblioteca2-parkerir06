@@ -1,6 +1,23 @@
+
 import java.util.List;
+
+/**
+ * Punto de entrada del programa de gestión de la biblioteca.
+ * Registra los libros y socios, realiza operaciones de préstamo y devolución
+ * y muestra el informe final de la biblioteca.
+ *
+ * @author Isabella Parker
+ * @version 1.0
+ */
 public class Main {
 
+    /**
+     * Ejecuta el programa creando la biblioteca, registrando sus libros
+     * y socios, realizando las operaciones de ejemplo y mostrando el informe.
+     *
+     * @param args argumentos recibidos desde la línea de comandos;
+     *             no se utilizan en este programa.
+     */
     public static void main(String[] args) {
         Biblioteca b = new Biblioteca("Biblioteca Municipal de Xabia");
         List<Libro> libros = registrarLibros(b);
@@ -24,6 +41,7 @@ public class Main {
 
         b.informe(50);
     }
+
     private static List<Libro> registrarLibros(Biblioteca b) {
         Libro l1 = new Libro("El Quijote", "Miguel de Cervantes", "978-84-376-0494-7", 1605);
         Libro l2 = new Libro("La sombra del viento", "Carlos Ruiz Zafon", "978-84-08-04364-5", 2001);
