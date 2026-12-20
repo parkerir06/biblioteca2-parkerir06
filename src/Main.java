@@ -9,19 +9,19 @@ public class Main {
         Libro l4 = new Libro("El dragon de Xabia", "Marta Sendra", "978-84-123-4567-0", 2025);
         Libro l5 = new Libro("Codigo limpio", "Robert C. Martin", "978-84-415-3210-6", 2012);
         Libro l6 = new Libro("Mares de la Marina Alta", "Pere Llorca", "978-84-999-0001-2", 2026);
-        b.addLibro(l1);
-        b.addLibro(l2);
-        b.addLibro(l3);
-        b.addLibro(l4);
-        b.addLibro(l5);
-        b.addLibro(l6);
+        b.agregarLibro(l1);
+        b.agregarLibro(l2);
+        b.agregarLibro(l3);
+        b.agregarLibro(l4);
+        b.agregarLibro(l5);
+        b.agregarLibro(l6);
 
         Socio s1 = new Socio("Ana", "Garcia Pons", "11111111A", "600111222", "ana@correo.es", 34);
         Socio s2 = new Socio("Leo", "Marti Ferrer", "22222222B", "600333444", "leo@correo.es", 11);
         Socio s3 = new Socio("Nuria", "Bolufer Vives", "33333333C", "600555666", "nuria@correo.es", 52);
-        b.addSocio(s1);
-        b.addSocio(s2);
-        b.addSocio(s3);
+        b.agregarSocio(s1);
+        b.agregarSocio(s2);
+        b.agregarSocio(s3);
 
         double total = 0;
         b.prestar(l1, s1, 1);
@@ -37,7 +37,7 @@ public class Main {
 
         Libro buscado = b.buscarPorTitulo("La sombra del viento");
         if (buscado != null) {
-            System.out.println("Encontrado: " + buscado.getT() + " de " + buscado.getAutor());
+            System.out.println("Encontrado: " + buscado.getTitulo() + " de " + buscado.getAutor());
             b.prestar(buscado, s3, 42);
         }
 
