@@ -1,3 +1,4 @@
+
 name: Compilar biblioteca
 
 on:
@@ -23,4 +24,18 @@ jobs:
         run: javac -d out src/*.java
 
       - name: Ejecutar
-        run: java -cp out Main
+        run: java -cp out Main | tee salida.txt
+
+      - name: Comprobar la salida
+        run: |
+          grep -F -- "Prestamo: El Quijote -> Ana Garcia Pons" salida.txt
+          grep -F -- "ERROR: El Quijote ya esta prestado" salida.txt
+          grep -F -- "ERROR: Leo ha llegado al maximo de prestamos" salida.txt
+          grep -F -- "Devolucion: El Quijote (19 dias) multa: 1.0" salida.txt
+          grep -F -- "Recaudado en multas: 6.0" salida.txt
+          grep -F -- "Encontrado: La sombra del viento de Carlos Ruiz Zafon" salida.txt
+          grep -F -- "--- Prestamos activos ---" salida.txt
+          grep -F -- "--- Novedades disponibles ---" salida.txt
+          grep -F -- "--- Socios ---" salida.txt
+          grep -F -- "Devoluciones registradas: 2" salida.txt
+
