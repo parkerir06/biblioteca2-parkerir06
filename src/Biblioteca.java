@@ -24,7 +24,7 @@ public class Biblioteca {
 
     public Libro buscarPorTitulo(String titulo) {
         for (Libro libro : libros) {
-            if (libro.getTitulo() == titulo) {
+            if (libro.getTitulo().equals(titulo)) {
                 return libro;
             }
         }
