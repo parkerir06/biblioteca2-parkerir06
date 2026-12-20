@@ -3,6 +3,7 @@ import java.util.List;
 
 public class Biblioteca {
 
+    public static final int ANIO_NOVEDAD = 2025;
     private String nombre;
     private List<Libro> libros = new ArrayList<>();
     private List<Socio> socios = new ArrayList<>();
@@ -79,7 +80,7 @@ public class Biblioteca {
     }
 
     public boolean esNovedad(Libro libro) {
-        return libro.getAnyo() >= 2025;
+        return libro.getAnyo() >= ANIO_NOVEDAD;
     }
 
     public void informe(int hoy) {

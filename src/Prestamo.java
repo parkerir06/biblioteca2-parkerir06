@@ -1,5 +1,8 @@
 public class Prestamo {
 
+    public static final int DIAS_SIN_MULTA = 15;
+    public static final double MULTA_POR_DIA = 0.25;
+    public static final int MULTA_MAXIMA = 5;
     private Libro libro;
     private Socio socio;
     private int diaPrestamo;
@@ -26,10 +29,10 @@ public class Prestamo {
     public double calcularMulta(int hoy) {
         int diasTranscurridos = hoy - diaPrestamo;
         double 	multa = 0;
-        if (diasTranscurridos > 15) {
-            multa = (diasTranscurridos - 15) * 0.25;
-            if (multa > 5) {
-                multa = 5;
+        if (diasTranscurridos > DIAS_SIN_MULTA) {
+            multa = (diasTranscurridos - DIAS_SIN_MULTA) * MULTA_POR_DIA;
+            if (multa > MULTA_MAXIMA) {
+                multa = MULTA_MAXIMA;
             }
         }
         return 	multa;
