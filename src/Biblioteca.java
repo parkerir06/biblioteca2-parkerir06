@@ -65,13 +65,7 @@ public class Biblioteca {
         }
 
         int diasTranscurridos = hoy - prestamoEncontrado.getDiaPrestamo();
-        double multa = 0;
-        if (diasTranscurridos > 15) {
-            multa = (diasTranscurridos - 15) * 0.25;
-            if (multa > 5) {
-                multa = 5;
-            }
-        }
+        double multa = prestamoEncontrado.calcularMulta(hoy);
         prestamos.remove(prestamoEncontrado);
         historico.add(prestamoEncontrado);
         libro.setPrestado(false);
@@ -102,13 +96,7 @@ public class Biblioteca {
         for (Prestamo prestamo : prestamos) {
 
             int diasTranscurridos = hoy - prestamo.getDiaPrestamo();
-            double multa = 0;
-            if (diasTranscurridos > 15) {
-                multa = (diasTranscurridos - 15) * 0.25;
-                if (multa > 5) {
-                    multa = 5;
-                }
-            }
+            double multa = prestamo.calcularMulta(hoy);
             totalMultas = totalMultas + multa;
             System.out.println(prestamo.getLibro().getTitulo() + " | " + prestamo.getSocio().getNombre() + " " + prestamo.getSocio().getApellidos()
                     + " | " + diasTranscurridos + " dias | multa: " + multa);
