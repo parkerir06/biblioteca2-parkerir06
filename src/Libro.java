@@ -33,4 +33,8 @@ public class Libro {
     public void setPrestado(boolean prestado) {
         this.prestado = prestado;
     }
+
+    public boolean esNovedad() {
+        return getAnyo() >= Biblioteca.ANIO_NOVEDAD;
+    }
 }
