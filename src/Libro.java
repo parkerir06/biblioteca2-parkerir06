@@ -22,10 +22,6 @@ public class Libro {
         return autor;
     }
 
-    public String getIsbn() {
-        return isbn;
-    }
-
     public int getAnyo() {
         return anyo;
     }
