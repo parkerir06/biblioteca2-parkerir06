@@ -1,5 +1,8 @@
 public class Socio {
 
+    public static final int EDAD_LIMITE_INFANTIL = 14;
+    public static final int MAX_PRESTAMOS_INFANTIL = 2;
+    public static final int MAX_PRESTAMOS_ADULTO = 5;
     private String nombre;
     private String apellidos;
     private String dni;
@@ -34,10 +37,10 @@ public class Socio {
 
     // Devuelve el número máximo de préstamos permitidos para el socio.
     public int maxPrestamos() {
-        if (edad < 14) {
-            return 2;
+        if (edad < EDAD_LIMITE_INFANTIL) {
+            return MAX_PRESTAMOS_INFANTIL;
         } else {
-            return 5;
+            return MAX_PRESTAMOS_ADULTO;
         }
     }
 }
