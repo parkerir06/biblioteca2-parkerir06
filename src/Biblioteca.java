@@ -83,7 +83,6 @@ public class Biblioteca {
     }
 
     public void informe(int hoy) {
-        String aux = "";
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
         System.out.println("==============================");
@@ -134,7 +133,4 @@ public class Biblioteca {
         System.out.println("Devoluciones registradas: " + historico.size());
     }
 
-    private void imprimirLibro(Libro libro) {
-        System.out.println(libro.getTitulo() + " (" + libro.getAutor() + ")");
-    }
 }

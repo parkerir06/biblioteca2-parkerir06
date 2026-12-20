@@ -28,14 +28,6 @@ public class Socio {
         return dni;
     }
 
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
     public int getEdad() {
         return edad;
     }
